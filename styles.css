@@ -1,0 +1,173 @@
+/* Base page styling */
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  margin: 0;
+}
+
+/* Header bar */
+header {
+  background: #333;
+  color: #fff;
+  padding: 1rem 2rem;
+}
+
+/* Main layout: two columns (controls + right panel) */
+main {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.2rem;
+  padding: 1rem 2rem;
+}
+
+/* Left controls panel */
+#controls {
+  background: #fff;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+/* Spacing between sections */
+.section {
+  margin-bottom: 1rem;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+/* Labels above inputs */
+label {
+  display: block;
+  font-size: 0.9rem;
+  margin: 0.4rem 0 0.2rem;
+}
+
+/* Form inputs and selects */
+select,
+input[type="text"],
+input[type="file"] {
+  width: 100%;
+  padding: 0.35rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+/* Buttons */
+button {
+  padding: 0.45rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #333;
+  background: #333;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #fff;
+  color: #333;
+  margin-left: 0.4rem;
+}
+
+/* Right panel (errors + list + detail) */
+#right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Error message box */
+#error {
+  display: none;
+  background: #ffe5e5;
+  color: #900;
+  border: 1px solid #ffb3b3;
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+
+/* Grid for list + detail side by side */
+#content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+
+/* Course list grid */
+#course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+
+/* Individual course card */
+.course-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+
+/* Highlight selected card */
+.course-card.selected {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+/* Course title line */
+.course-title {
+  font-weight: bold;
+}
+
+/* Meta text for department, level, etc. */
+.course-meta {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* Badge pills */
+.badge {
+  background: #eef2ff;
+  padding: 0.15rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+/* Course description text */
+.course-description {
+  font-size: 0.9rem;
+}
+
+/* Course details panel */
+#course-detail {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  align-self: flex-start;
+}
+
+#course-detail h2 {
+  margin-top: 0;
+}
+
+#detail-body p {
+  margin: 0.25rem 0;
+}
+
+/* Responsive: stack content on narrow screens */
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  #content-grid {
+    grid-template-columns: 1fr;
+  }
+}

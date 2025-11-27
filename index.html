@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Course Explorer</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header>
+    <h1>Course Explorer</h1>
+  </header>
+
+  <main>
+    <!-- LEFT PANEL: filters / search / sorting -->
+    <section id="controls">
+      <h2>Filters &amp; Sorting</h2>
+
+      <!-- DATA LOADING -->
+      <div class="section">
+        <strong>Data</strong><br />
+        <label for="file-input">Select Courses JSON File</label>
+        <input id="file-input" type="file" accept=".json" />
+
+        <br /><br />
+        <button id="load-btn">Load File</button>
+        <button id="reset-btn" class="secondary" disabled>Reset Filters</button>
+
+        <div id="loading"></div>
+      </div>
+
+      <!-- SEARCH -->
+      <div class="section">
+        <strong>Search</strong>
+        <label for="search-input">Keyword</label>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="title, instructor, keywords"
+        />
+      </div>
+
+      <!-- FILTERS -->
+      <div class="section">
+        <strong>Filters</strong>
+
+        <!-- Department -->
+        <label for="dept-select">Department</label>
+        <select id="dept-select">
+          <option value="all">All Departments</option>
+        </select>
+
+        <!-- Semester -->
+        <label for="sem-select">Semester</label>
+        <select id="sem-select">
+          <option value="all">All Semesters</option>
+        </select>
+
+        <!-- Level (multi-select via checkboxes) -->
+        <label>Level</label>
+        <div id="level-group"></div>
+
+        <!-- Credits -->
+        <label for="credits-select">Credits</label>
+        <select id="credits-select">
+          <option value="all">All Credits</option>
+        </select>
+
+        <!-- Instructor -->
+        <label for="instructor-select">Instructor</label>
+        <select id="instructor-select">
+          <option value="all">All Instructors</option>
+        </select>
+      </div>
+
+      <!-- SORTING -->
+      <div class="section">
+        <strong>Sorting</strong>
+
+        <label for="sort-select">Sort By</label>
+        <select id="sort-select">
+          <option value="title">Title (A→Z)</option>
+          <option value="id">ID</option>
+          <option value="level">Level (Low→High)</option>
+          <option value="credits">Credits (Low→High)</option>
+          <option value="semester">Semester (Chronological)</option>
+        </select>
+
+        <label for="order-select">Order</label>
+        <select id="order-select">
+          <option value="asc">Ascending</option>
+          <option value="desc">Descending</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: errors, list, and focused course details -->
+    <section id="right-panel">
+      <div id="error"></div>
+      <div id="count-label"></div>
+
+      <div id="content-grid">
+        <!-- List of course cards -->
+        <div id="course-list"></div>
+
+        <!-- Focused course details -->
+        <aside id="course-detail">
+          <h2>Course Details</h2>
+          <p id="detail-placeholder">
+            Select a course from the list to see full details.
+          </p>
+          <div id="detail-body"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- External JS -->
+  <script src="script.js"></script>
+</body>
+</html>
